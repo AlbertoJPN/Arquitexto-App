@@ -1,6 +1,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { GoogleGenAI, Modality, FunctionDeclaration, Type, LiveSession, LiveServerMessage, Blob as GenAI_Blob } from '@google/genai';
+// Fix: Removed LiveSession as it is not an exported member of '@google/genai'.
+import { GoogleGenAI, Modality, FunctionDeclaration, Type, LiveServerMessage, Blob as GenAI_Blob } from '@google/genai';
 import { AppState, Coordinates } from './types';
 import { encode, decode, decodeAudioData } from './utils/audioUtils';
 import { blobToBase64 } from './utils/imageUtils';
@@ -18,7 +19,8 @@ const App: React.FC = () => {
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     
-    const sessionPromiseRef = useRef<Promise<LiveSession> | null>(null);
+    // Fix: Changed LiveSession to any as it is not an exported type.
+    const sessionPromiseRef = useRef<Promise<any> | null>(null);
     const inputAudioContextRef = useRef<AudioContext | null>(null);
     const outputAudioContextRef = useRef<AudioContext | null>(null);
     const scriptProcessorRef = useRef<ScriptProcessorNode | null>(null);
@@ -251,7 +253,8 @@ const App: React.FC = () => {
                                 if(fc.name === 'identify_building') {
                                     result = await handleIdentifyBuilding();
                                 } else if(fc.name === 'transform_building_style') {
-                                    result = await handleTransformBuilding(fc.args.style);
+                                    // Fix: Cast fc.args.style to string to resolve type error.
+                                    result = await handleTransformBuilding(fc.args.style as string);
                                 }
                                 sessionPromiseRef.current?.then(session => {
                                     session.sendToolResponse({

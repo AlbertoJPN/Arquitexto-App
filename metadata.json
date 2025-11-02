@@ -1,5 +1,5 @@
 {
-  "name": "Arquitexto Live",
+  "name": "Copy of Arquitexto Live",
   "description": "An interactive, real-time architectural tour guide that uses the device's camera, conversational voice, and geolocation to identify buildings and visualize them in different architectural styles.",
   "requestFramePermissions": [
     "camera",
